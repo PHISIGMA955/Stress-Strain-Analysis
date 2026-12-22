@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>STRESS AND STRAIN ROSETTE ANALYSIS</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z"/></marker></svg>
+<div class="title" id="bar">
+<h1>STRESS AND STRAIN ROSETTE ANALYSIS</h1>
+<p>Experimental Stress Analysis</p>
+<p id="crumb" aria-live="polite"></p>
+</div>
+<header>
+<nav>
+<button data-tab="stress">2D stress analysis</button>
+<div class="presets" id="stressPresets" data-for="stress"></div>
+<button data-tab="strain">Strain rosette analysis</button>
+<div class="presets" id="strainPresets" data-for="strain"></div>
+<button data-tab="theory">Theory and sign conventions</button>
+<div class="presets" id="theoryMenu" data-for="theory"></div>
+</nav>
+</header>
+<main>
+<section id="stress">
+<div class="panel" data-title="Inputs">
+<label>Stress unit<select id="unit" aria-label="Stress unit"><option>MPa</option><option>kPa</option><option>Pa</option><option>psi</option></select></label>
+<label>σx<input type="number" step="any" id="sx" value="104"></label><input type="range" id="sxR" aria-label="σx slider" >
+<label>σy<input type="number" step="any" id="sy" value="-59"></label><input type="range" id="syR" aria-label="σy slider" >
+<label>τxy<input type="number" step="any" id="txy" value="-42"></label><input type="range" id="txyR" aria-label="τxy slider" >
+<label>θ (degrees, CCW from +x)<input type="number" step="any" id="theta" value="27"></label><input type="range" id="thetaR" aria-label="θ (degrees, CCW from +x) slider" min="-180" max="180" step="0.5">
+<p id="sErr" class="error" role="alert"></p>
+<p id="hydro" class="error" hidden>R = 0: the circle is a single point. Every plane is principal, so θp and θs are indeterminate.</p>
+<table id="sOut" data-title="Results"></table>
+</div>
+<div class="views">
+<figure><figcaption data-title="Mohr’s circle">Mohr’s circle (drag A′ to change θ)</figcaption><svg id="mohr" viewBox="0 0 500 465"></svg><p class="note">Tension +, compression −. +τxy acts on the +x face toward +y. τ is plotted positive downward. Angles are CCW from +x.</p></figure>
+<figure><figcaption>Rotated stress element</figcaption><svg id="element" viewBox="0 0 460 475"></svg></figure>
+</div>
+</section>
+<section id="strain">
+<div class="panel" data-title="Inputs">
+<label>Rosette type<select id="type"><option value="rect">Rectangular 0°/45°/90°</option><option value="delta">Delta 0°/60°/120°</option></select></label>
+<label>εa (με)<input type="number" step="any" id="ea" value="459"></label><label>εb (με)<input type="number" step="any" id="eb" value="-161"></label><label>εc (με)<input type="number" step="any" id="ec" value="233"></label>
+<label>Young’s modulus E<input type="number" step="any" id="E" value="119"></label>
+<label>Unit of E<select id="eUnit"><option>GPa</option><option>MPa</option></select></label>
+<label>Poisson’s ratio ν<input type="number" step="any" id="nu" value="0.29"></label>
+<p id="rErr" class="error" role="alert"></p>
+<button id="send">Send to 2D stress analyzer</button>
+<p class="note">Stresses use the unit chosen on the stress tab.</p>
+</div>
+<div class="views">
+<figure><figcaption>Gauge layout</figcaption><svg id="rose" viewBox="0 0 400 310"></svg></figure>
+<table id="rOut" data-title="Results"></table>
+</div>
+</section>
+<section id="theory">
+<div>
+<h2>Theory</h2>
+<h3>Assumptions</h3><p>Assumes plane stress, a homogeneous isotropic linear elastic material and small strains.</p>
+<h3>Sign conventions</h3><p>Tension +, compression −. τxy is + when it acts on the +x face in the +y direction. On Mohr’s circle, τ is plotted positive downward, so CCW θ on the element is CCW 2θ on the circle.</p>
+<h3>Stress transformation</h3><p class="eq">σx′ = <span class="frac"><span>σx + σy</span><span>2</span></span> + <span class="frac"><span>σx − σy</span><span>2</span></span> cos 2θ + τxy sin 2θ</p><p class="eq">σy′ = <span class="frac"><span>σx + σy</span><span>2</span></span> − <span class="frac"><span>σx − σy</span><span>2</span></span> cos 2θ − τxy sin 2θ</p><p class="eq">τx′y′ = −<span class="frac"><span>σx − σy</span><span>2</span></span> sin 2θ + τxy cos 2θ</p>
+<h3>Principal stresses and directions</h3><p class="eq">σ1,2 = <span class="frac"><span>σx + σy</span><span>2</span></span> ± √[ (<span class="frac"><span>σx − σy</span><span>2</span></span>)² + τxy² ]</p><p class="eq">tan 2θp = <span class="frac"><span>2τxy</span><span>σx − σy</span></span></p>
+<h3>Strain rosettes</h3><p class="eq">Rectangular rosette: εx = εa, εy = εc, γxy = 2εb − εa − εc</p><p>In the delta rosette, gauges a, b and c lie along the sides of an equilateral triangle: a on the base (0°), b on the left side (60°) and c on the right side (120°).</p><p class="eq">Delta rosette: εx = εa, εy = <span class="frac"><span>2(εb + εc) − εa</span><span>3</span></span>, γxy = <span class="frac"><span>2(εb − εc)</span><span>√3</span></span></p>
+<h3>Hooke’s law for plane stress</h3><p class="eq">σ1 = <span class="frac"><span>E</span><span>1 − ν²</span></span> (ε1 + νε2), σ2 = <span class="frac"><span>E</span><span>1 − ν²</span></span> (ε2 + νε1)</p>
+</div>
+</section>
+</main>
+<script type="module" src="js/app.js"></script>
+</body>
+</html>
