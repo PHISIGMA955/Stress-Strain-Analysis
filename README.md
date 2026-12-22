@@ -31,7 +31,7 @@ Plane stress (σz = 0), homogeneous isotropic linear elastic material, small str
 
 ## Validation
 
-Hand calculations round every step to 4 decimal places. The application keeps full precision and displays up to 4 decimal places, so the last digits can differ slightly. All differences are below 0.1 %. Strains are in με and stresses in MPa. To repeat a case, choose its entry in the side menu; `node tests/validate.js` runs all four.
+Hand calculations round every step to 4 decimal places. The application keeps full precision and displays up to 4 decimal places, so the last digits can differ slightly. All differences are below 0.1 %. Strains are in με and stresses in MPa.
 
 ### Case 1: plane stresses
 
