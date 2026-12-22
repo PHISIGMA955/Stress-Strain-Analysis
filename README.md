@@ -1,6 +1,4 @@
-# EMT 5203: 2D stress and strain rosette analysis
-
-Client-side HTML/CSS/JS. No build step, backend or personal data.
+# 2D stress and strain rosette analysis
 
 ## Features
 
